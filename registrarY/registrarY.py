@@ -5,45 +5,6 @@ from subprocess import run as sub_run
 from tabulate import tabulate
 __lazy_modules__ = ["openpyxl","subprocess","os"]
 screen_size=get_terminal_size().columns
-def create_default_database():                                                #soon to be removed
-    while True:
-        try:
-            num_entry=int(input("Enter the number of entries you want to add: "))
-            if num_entry > 0:
-                break
-            print("Enter a positive number.")
-        except Exception as e:
-            print("Enter a positive number")       
-    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-
-    database = {}
-    if num_entry <= 0:
-        print("Please enter a positive number of entries.")
-    else:
-        for i in range(num_entry):
-            if num_entry <= 0:
-                print("Please enter a positive number of entries.")
-                break
-            name = input("Enter the name: ")
-            dob=input("Enter the date of birth (DD-MM-YYYY): ")
-            fname=input("Enter the father's name: ")
-            mname=input("Enter the mother's name: ")
-            detail_set= {"Name":name,"date_of_birth": dob,"father_name": fname,"mother_name": mname}
-
-            letter_index = i // 1000
-            number = (i % 1000) + 1
-            roll_no = alphabet[letter_index] + f"{number:04d}"
-            data={}
-            data[roll_no]=detail_set
-
-            print(roll_no)
-            database.update(data)
-
-    print(database)
-    python_file_content =database
-    with open(f"{database_name}.eL", "w") as file:
-        dump(python_file_content,file)
-
 def dump_database(database):
     with open(f"{database_name}.eL", "w") as file:
         dump(database,file)
@@ -173,7 +134,7 @@ def search_database(primary_key):
                 max_col_width = max(10, screen_size // len(headers))
                 print(tabulate([table_list[i]],headers,tablefmt="rounded_grid",maxcolwidths=max_col_width))
     else:
-        print("roll number",primary_key,"not found in the database")
+        print("Primary Key",primary_key,"not found in the database")
 
 def update_database():
     database=load_database()
@@ -273,7 +234,7 @@ registrarY_text=r"""
 
 print(registrarY_text,"\n\n")
 database_name=database_name_taker()
-menu = [["(1)", "Create default"],["(2)", "Create custom Schema"],["(3)", "Add data"],["(4)", "View all"],["(5)", "Search"],["(6)", "Update"],["(7)", "Delete"],["(8)", "Export"],["(9)", "Help"],["(10)", "Exit"]]
+menu = [["(1)", "Create custom Schema"],["(2)", "Add data"],["(3)", "View all"],["(4)", "Search"],["(5)", "Update"],["(6)", "Delete"],["(7)", "Export"],["(8)", "Help"],["(9)", "Exit"]]
 number_for_check=0
 while True:
     print("What do you want to do?\nType Menu for printing menu/Help for Help ")
@@ -283,86 +244,83 @@ while True:
         print(tabulate(menu,headers,tablefmt="rounded_grid",maxcolwidths=max_col_width))
         number_for_check=1
     option=str(input("Enter your option/command >>>"))
-    if option.lower()=="create default" or option=="1":
-        clear_screen()
-        create_default_database()
-    elif option.lower()=="create custom schema" or option=="2":
+    if option.lower()=="create custom schema" or option=="1":
         clear_screen()
         custom_schema()
-    elif option.lower()=="add data" or option=="3":
+    elif option.lower()=="add data" or option=="2":
         clear_screen()
         add_custom_data()
-    elif option.lower()=="view all" or option=="4":
+    elif option.lower()=="view all" or option=="3":
         clear_screen()
         view_all()
-    elif option.lower()=="search" or option=="5":
+    elif option.lower()=="search" or option=="4":
         clear_screen()
         primary_key = input(f"Enter primary key to search: ")
         search_database(primary_key)
-    elif option.lower()=="update" or option=="6":
+    elif option.lower()=="update" or option=="5":
         update_database()
-    elif option.lower()=="del" or option.lower()=="delete" or option.lower()=="7":
+    elif option.lower()=="del" or option.lower()=="delete" or option.lower()=="6":
         delete_data_database()
-    elif option.lower()=="export" or option.lower()=="8":
+    elif option.lower()=="export" or option.lower()=="7":
         clear_screen()
         database=load_database()
         print("File save successfully")
         export_file_as_excel(database)
-    elif option.lower()=="help" or option=="9":
+    elif option.lower()=="help" or option=="8":
         clear_screen()
         help_data = [
-    [1, "Create Default\n",
-     "Create a standard student database with predefined fields\n"
-     "Name, Date of Birth, Father's Name, and Mother's Name. \n"
-     "Automatically generate unique Roll Numbers (e.g., A0001) \n"
-     "for each student record.\n"],
 
-    [2, "Create Custom Schema\n",
+
+
+
+
+
+    [1, "Create Custom Schema\n",
      "Design a database structure by specifying a unique primary key \n"
      "and custom field names with their data types (str, int, float). \n"
      "The schema defines the fields available when adding and managing records.\n"],
 
-    [3, "Add Data\n",
+    [2, "Add Data\n",
      "Insert new records into the active database using its defined schema. \n"
      "Enter a unique primary key and provide values matching the assigned \n"
      "data types. Existing primary keys cannot be reused.\n"],
 
-    [4, "View All\n",
+    [3, "View All\n",
      "Display all records in the active database in a structured table. \n"
      "Column headers are generated from the schema, making records easier \n"
      "to read and compare.\n"],
 
-    [5, "Search\n",
+    [4, "Search\n",
      "Retrieve a specific record by entering its unique primary key \n"
-     "or Roll Number. Displays the matching record's primary key, \n"
+     ". Displays the matching record's primary key, \n"
      "field names, and stored values.\n"],
 
-    [6, "Update\n",
+    [5, "Update\n",
      "Modify the field values of an existing record by entering its \n"
      "primary key. Press ENTER without typing a new value to retain \n"
      "the existing value. Changes are saved to the database file.\n"],
 
-    [7, "Delete\n",
+    [6, "Delete\n",
      "Remove a record from the active database using its primary key. \n"
      "The record is displayed before deletion, and confirmation is \n"
      "requested to help prevent accidental data loss.\n"],
 
-    [8, "Export\n",
+    [7, "Export\n",
      "Export the active database records to an Excel (.xlsx) file. \n"
      "The first row contains column headers formatted in bold, followed \n"
      "by the database records. Requires the openpyxl package.\n"],
 
-    [9, "Help",
+    [8, "Help",
      "Display this navigation guide, including menu options, feature "
      "descriptions, and supported commands for managing the database."],
 
-    [10, "Exit",
+    [9, "Exit",
      "Terminate the registrarY session. Database modifications are saved by their respective operations before exiting."]
 ]
         headers = ["Option", "Action", "Description"]
         max_col_width = max(10, screen_size // len(headers))
         print(tabulate(help_data,headers,tablefmt="rounded_grid",maxcolwidths=max_col_width))
-    elif option.lower()=="exit" or option=="10":
+    elif option.lower()=="exit" or option=="9":
         clear_screen()
         print("""Kicking you out of the program......
 DONE.""")
