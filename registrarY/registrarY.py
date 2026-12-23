@@ -1,9 +1,10 @@
-from json import dump,load
+from json import dump,load,JSONDecodeError
 from os import name as os_name
 from os import get_terminal_size
 from subprocess import run as sub_run
 from tabulate import tabulate
 __lazy_modules__ = ["openpyxl","subprocess","os"]
+
 screen_size=get_terminal_size().columns
 def dump_database(database):
     with open(f"{database_name}.eL", "w") as file:
@@ -19,6 +20,9 @@ def load_database():
                 return k
     except FileNotFoundError as e:
         print(f"Database file not found: {e}")
+    except JSONDecodeError:
+        print("Schema file is corrupted.")
+        return {}
 
 def load_custom_schema():
     try:
@@ -30,6 +34,9 @@ def load_custom_schema():
                 return content
     except FileNotFoundError as e:
         print(f"Database file not found: {e}")
+    except JSONDecodeError:
+        print("Schema file is corrupted.")
+        return {}
 
 
 def table_loader(database,num,primary_key):
