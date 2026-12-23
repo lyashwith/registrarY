@@ -322,9 +322,9 @@ Database files, schema files, and Excel exports are generated as needed when usi
 
 ## License
 
-registrarY is distributed under the **Free Use, No-Sale License (FUNSL) v1.0**.
+registrarY is distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-The license permits specified uses while restricting the sale of the software and the public redistribution of modified versions without permission. Refer to the [`LICENSE`](LICENSE) file for the complete terms.
+You may use, modify, and redistribute the software under the terms of the AGPL-3.0, provided that derivative works and modified versions (including those run over a network) are also licensed under the AGPL-3.0 with source code made available. Refer to the [`LICENSE`](LICENSE) file for the complete terms.
 
 ## Author
 
