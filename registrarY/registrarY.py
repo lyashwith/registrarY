@@ -3,10 +3,24 @@ from os import name as os_name
 from os import get_terminal_size
 from subprocess import run as sub_run
 from tabulate import tabulate
-from registrarYcli import main
+
 __lazy_modules__ = ["openpyxl","subprocess","os"]
 
 screen_size=get_terminal_size().columns
+
+database_name=""
+
+registrarY_text=r"""
+                                 __             __                               _____ ___ 
+    _______    ____      ____   |__|   ______ _/  |_  _______  _____    _______  \__  |   |
+    \_  __ \ _/ __ \    / ___\  |  |  /  ___/ \   __\ \_  __ \ \__  \   \_  __ \  /   |   |
+     |  | \/ \  ___/   / /_/  > |  |  \___ \   |  |    |  | \/  / __ \_  |  | \/  \____   |
+     |__|     \___  >  \___  /  |__| /____  >  |__|    |__|    (____  /  |__|     / ______|
+                  \/  /_____/             \/                        \/            \/       """
+
+def set_database_name(name):
+    global database_name
+    database_name=name
 def dump_database(database):
     with open(f"{database_name}.eL", "w") as file:
         dump(database,file)
@@ -221,4 +235,5 @@ def export_file_as_excel(database):
     wbk.save(f"{database_name}.xlsx") 
 
 if __name__=="__main__":
+    from registrarYcli import main
     main();

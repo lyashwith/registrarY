@@ -1,3 +1,19 @@
+from json import dump, load
+from tabulate import tabulate
+from registrarY import (
+    screen_size,
+    registrarY_text,
+    clear_screen,
+    custom_schema,
+    add_custom_data,
+    view_all,
+    search_database,
+    update_database,
+    delete_data_database,
+    load_database,
+    export_file_as_excel,
+    set_database_name,
+)
 def main():
     def database_name_taker():
         while True:
@@ -20,20 +36,10 @@ def main():
                 return database_name
             except Exception as e:
                 print(f"Error occured\nError name:{e}")
-    
-    registrarY_text=r"""
-                                     __             __                               _____ ___ 
-        _______    ____      ____   |__|   ______ _/  |_  _______  _____    _______  \__  |   |
-        \_  __ \ _/ __ \    / ___\  |  |  /  ___/ \   __\ \_  __ \ \__  \   \_  __ \  /   |   |
-         |  | \/ \  ___/   / /_/  > |  |  \___ \   |  |    |  | \/  / __ \_  |  | \/  \____   |
-         |__|     \___  >  \___  /  |__| /____  >  |__|    |__|    (____  /  |__|     / ______|
-                      \/  /_____/             \/                        \/            \/       """
-
-
-
 
     print(registrarY_text,"\n\n")
     database_name=database_name_taker()
+    set_database_name(database_name)
     menu = [["(1)", "Create custom Schema"],["(2)", "Add data"],["(3)", "View all"],["(4)", "Search"],["(5)", "Update"],["(6)", "Delete"],["(7)", "Export"],["(8)", "Help"],["(9)", "Exit"]]
     number_for_check=0
     while True:
