@@ -86,6 +86,9 @@ def custom_schema():
 def add_custom_data():
     try:
         schema=load_custom_schema()
+        if len(schema)==0:
+            print("No schema found. Please create a custom schema first.")
+            return
         for key,value in schema.items():
             primary_key_name=key
         schema_lengths =len(schema[primary_key_name])
@@ -129,6 +132,9 @@ def add_custom_data():
 def view_all():
     database = load_database()
     headers,rows=table_loader(database,"all","")
+    if len(headers)==0:
+        print("No schema found. Please create a custom schema first.")
+        return
     max_col_width = max(10, screen_size // len(headers))
     print(tabulate(rows,headers,tablefmt="rounded_grid",maxcolwidths=max_col_width))
 def search_database(primary_key):
@@ -136,6 +142,9 @@ def search_database(primary_key):
 
     if primary_key in database:
         headers,table_list=table_loader(database,"single",primary_key)
+        if len(headers)==0:
+            print("No schema found. Please create a custom schema first.")
+            return
         for i,j in enumerate(table_list):
             if primary_key in j:
                 max_col_width = max(10, screen_size // len(headers))
@@ -153,6 +162,9 @@ def update_database():
         print("Enter the new details to update the database or press ENTER KEY to keep the original values")
         for field_name, value in database[primary_key].items():
             schema=load_custom_schema()
+            if len(schema)==0:
+                print("No schema found. Please create a custom schema first.")
+                return
             for ii in schema.keys():
                 primary_key_name=ii
             datatype=schema[primary_key_name][field_name]
