@@ -24,7 +24,6 @@ The project explores Python dictionaries, file handling, JSON serialization, sch
 ## Features
 
 - **Database selection:** Enter a database name at startup and create a new database when the corresponding file does not exist.
-- **Default database:** Create student records with predefined fields and automatically generated roll numbers.
 - **Custom schemas:** Define a primary key, field names, and data types.
 - **Add records:** Insert records using the selected custom schema.
 - **View records:** Display stored records in a formatted table.
@@ -40,16 +39,15 @@ The application provides the following numbered options:
 
 | Option | Operation |
 |:---:|---|
-| 1 | Create default |
-| 2 | Create custom schema |
-| 3 | Add data |
-| 4 | View all |
-| 5 | Search |
-| 6 | Update |
-| 7 | Delete |
-| 8 | Export |
-| 9 | Help |
-| 10 | Exit |
+| 1 | Create custom schema |
+| 2 | Add data |
+| 3 | View all |
+| 4 | Search |
+| 5 | Update |
+| 6 | Delete |
+| 7 | Export |
+| 8 | Help |
+| 9 | Exit |
 
 You can select an operation using its number or, where supported, its command name.
 
@@ -157,32 +155,9 @@ The application looks for `students.eL`. If the file does not exist, it offers t
 
 Database names should be simple names rather than paths or names containing filesystem-special characters.
 
-## Default student database
-
-Choose **1 — Create default** and enter the number of student records.
-
-Each record contains the following fields:
-
-| Field | Description |
-|---|---|
-| `Name` | Student's name |
-| `date_of_birth` | Date of birth |
-| `father_name` | Father's name |
-| `mother_name` | Mother's name |
-
-Roll numbers are generated sequentially, beginning with identifiers such as:
-
-```text
-A0001
-A0002
-A0003
-```
-
-The date of birth is requested in `DD-MM-YYYY` format.
-
 ## Custom schemas
 
-Choose **2 — Create custom schema** to define a record structure.
+Choose **1 — Create custom schema** to define a record structure.
 
 First, provide the primary key field name. Then enter the other fields and their data types in this format:
 
@@ -216,7 +191,7 @@ Create the custom schema before using **Add Data** with that schema.
 
 ## Adding records
 
-Choose **3 — Add data**.
+Choose **2 — Add data**.
 
 The application requests the primary key for each record, followed by the values of the fields defined in the custom schema.
 
@@ -235,17 +210,17 @@ The record is stored under its primary key. If a key already exists, the applica
 
 ### View all
 
-Choose **4 — View all** to display the database as a formatted table using `tabulate`.
+Choose **3 — View all** to display the database as a formatted table using `tabulate`.
 
 ### Search
 
-Choose **5 — Search** and enter a primary key.
+Choose **4 — Search** and enter a primary key.
 
 The application displays the matching record if it exists; otherwise, it reports that the key was not found.
 
 ## Updating records
 
-Choose **6 — Update** and enter the primary key of the record to modify.
+Choose **5 — Update** and enter the primary key of the record to modify.
 
 The application displays the existing record and prompts for replacement values. Press **Enter** without typing a new value to keep the current value.
 
@@ -255,13 +230,13 @@ Updated records are saved to the database file.
 
 ## Deleting records
 
-Choose **7 — Delete** and enter the primary key of the record to remove.
+Choose **6 — Delete** and enter the primary key of the record to remove.
 
 The application displays the selected record and asks for confirmation. Confirming the operation removes the record and saves the updated database.
 
 ## Exporting to Excel
 
-Choose **8 — Export** to export the active database to an Excel workbook.
+Choose **7 — Export** to export the active database to an Excel workbook.
 
 For a database named `students`, the output is:
 
@@ -337,7 +312,8 @@ Avoid storing sensitive or confidential information in the current version.
 ```text
 registrarY/
 ├── registrarY/
-│   └── registrarY.py
+│   ├── registrarY.py
+│   └── registrarYcli.py
 ├── LICENSE
 └── README.md
 ```
