@@ -1,16 +1,15 @@
-#include<stdio.h>
-#include<string.h>
-#include<stdlib.h>
+#include <stdio.h>
 
-int dump_database(char databasename[],char database[]){
-    FILE *databasefile=fopen(strcat(databasename,"eL"),"w");
-    if (databasefile == NULL) {
+int dump_database(const char *databasename, const char *database) {
+    char filename[256];
+    snprintf(filename, sizeof(filename), "%s.eL", databasename);
+
+    FILE *file = fopen(filename, "w");
+    if (file == NULL) {
         return 1;
     }
 
-}
-
-void main(){
-    char database[sizeof(char)],databasename[sizeof(char)];
-    printf("hello");
+    fputs(database, file);
+    fclose(file);
+    return 0;
 }

@@ -3,6 +3,7 @@ from os import name as os_name
 from os import get_terminal_size
 from subprocess import run as sub_run
 from tabulate import tabulate
+from storage import dump_database as dumb_database
 
 __lazy_modules__ = ["openpyxl","subprocess","os"]
 
@@ -22,8 +23,7 @@ def set_database_name(name):
     global database_name
     database_name=name
 def dump_database(database):
-    with open(f"{database_name}.eL", "w") as file:
-        dump(database,file)
+    dumb_database(database,database_name)
 
 def load_database():
     try:

@@ -1,5 +1,6 @@
 __pycache__/
-*eL
-*eLs
-*xlsx
-*exe
+*.eL
+*.eLs
+*.xlsx
+*.exe
+*.dll
