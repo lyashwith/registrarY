@@ -12,5 +12,5 @@ int dump_database(char databasename[],char database[]){
 
 void main(){
     char database[sizeof(char)],databasename[sizeof(char)];
-    
+    printf("hello");
 }
