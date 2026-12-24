@@ -2,10 +2,15 @@
 #include<string.h>
 #include<stdlib.h>
 
-void dump_database(char databasename[],char database[]){
+int dump_database(char databasename[],char database[]){
     FILE *databasefile=fopen(strcat(databasename,"eL"),"w");
     if (databasefile == NULL) {
         return 1;
     }
 
+}
+
+void main(){
+    char database[sizeof(char)],databasename[sizeof(char)];
+    
 }
