@@ -1,7 +1,7 @@
 import ctypes
 from json import dumps
 
-engine = ctypes.CDLL("./registrarY/engine/engine.dll")  # use libengine.so on Linux
+engine = ctypes.CDLL("./registrarY/engine/engine.dll")  
 engine.dump_database.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
 engine.dump_database.restype = ctypes.c_int
 
