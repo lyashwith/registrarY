@@ -10,7 +10,7 @@
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat&logo=github&logoColor=white)](https://github.com/lyashwith/registrarY)
 
-**registrarY** is a Python-based command-line application for creating and managing structured records using JSON-based local storage. It supports predefined student records, user-defined schemas, CRUD operations, formatted table views, and Excel export.
+**registrarY** is a Python-based command-line application for creating and managing structured records using JSON-based local storage. It supports user-defined schemas, CRUD operations, formatted table views, Excel export, and a C storage bridge for writing database files.
 
 The project explores Python dictionaries, file handling, JSON serialization, schema-based data entry, and basic database management.
 
@@ -57,7 +57,7 @@ You can select an operation using its number or, where supported, its command na
 - `tabulate` for formatted tables
 - `openpyxl` for Excel export
 
-The `json`, `os`, and `subprocess` modules are part of the Python standard library.
+The `json`, `os`, `subprocess`, and `ctypes` modules are part of the Python standard library. A C compiler (such as `gcc`) is only needed if you rebuild `registrarY/engine/engine.c` into `engine.dll`.
 
 ## Installation
 
@@ -81,10 +81,16 @@ Install the required packages:
 python -m pip install tabulate openpyxl
 ```
 
-Run the application:
+Run the application from the repository root:
 
 ```bash
 python registrarY/registrarY.py
+```
+
+If `registrarY/engine/engine.dll` is not present (or if you modify `engine.c`), compile it before running:
+
+```bash
+gcc -shared -o registrarY/engine/engine.dll registrarY/engine/engine.c
 ```
 
 Depending on your installation, you may need to use `python3` instead of `python`.
@@ -224,9 +230,7 @@ Choose **5 — Update** and enter the primary key of the record to modify.
 
 The application displays the existing record and prompts for replacement values. Press **Enter** without typing a new value to keep the current value.
 
-Updated records are saved to the database file.
-
-**Note:** The current update implementation accepts new values as text. Consequently, updating an integer or floating-point field may change its stored Python type to a string.
+Updated records are converted according to the schema data types and saved to the database file.
 
 ## Deleting records
 
@@ -254,7 +258,7 @@ python -m pip install openpyxl
 
 ## File formats and storage
 
-registrarY uses JSON serialization through Python's built-in `json` module. The file extensions are custom to this project; they do not represent separate database formats.
+registrarY uses JSON serialization through Python's built-in `json` module, with database writes handled through `storage.py` and the compiled C library (`registrarY/engine/engine.dll` from `engine.c`). The file extensions are custom to this project; they do not represent separate database formats.
 
 | File | Purpose |
 |---|---|
@@ -298,7 +302,7 @@ The availability of source code does not, by itself, establish that a compiled e
 - **Local storage:** Database files are stored locally; there is no built-in cloud synchronization or remote database.
 - **Memory usage:** The complete JSON database is loaded into memory during operations.
 - **Input validation:** Some inputs are validated, but validation is not comprehensive.
-- **Update types:** Updated values are not automatically converted according to the schema.
+- **Update types:** Updated values are validated against `int`, `float`, and `str` schema types.
 - **Supported schema types:** Only `str`, `int`, and `float` are implemented.
 - **Schema formatting:** Custom schema input must follow the required comma- and semicolon-separated format.
 - **Security:** Database files are not encrypted, and the application does not provide authentication or access control.
@@ -312,8 +316,12 @@ Avoid storing sensitive or confidential information in the current version.
 ```text
 registrarY/
 ├── registrarY/
+│   ├── engine/
+│   │   ├── engine.c
+│   │   └── engine.dll
 │   ├── registrarY.py
-│   └── registrarYcli.py
+│   ├── registrarYcli.py
+│   └── storage.py
 ├── LICENSE
 └── README.md
 ```
